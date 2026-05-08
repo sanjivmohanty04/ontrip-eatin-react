@@ -1,0 +1,44 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+:root {
+  --bg:         #faf9f7;
+  --bg2:        #ffffff;
+  --bg3:        #f5f3ef;
+  --bg4:        #eeebe5;
+  --border:     #e8e2d9;
+  --border2:    #d8d0c4;
+  --gold:       #9a7b3a;
+  --gold2:      #b8923f;
+  --gold3:      #d4aa60;
+  --gold-light: #f5edd8;
+  --text:       #1c1814;
+  --text2:      #3d3428;
+  --text3:      #8a7d6a;
+  --green:      #2e7d5a;
+  --red:        #8b3a35;
+  --shadow:     rgba(28,24,20,.08);
+  --shadow2:    rgba(28,24,20,.14);
+}
+ 
+html, body {
+  font-family: 'Jost', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+ 
+button { cursor: pointer; font-family: 'Jost', sans-serif; }
+a { text-decoration: none; color: inherit; }
+img { display: block; }
+input, select { font-family: 'Jost', sans-serif; appearance: none; border-radius: 0; }
+ 
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg3); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+ 
+@keyframes pulse    { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+@keyframes shimmer  { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+@keyframes slideUp  { from{transform:translateY(60px);opacity:0} to{transform:translateY(0);opacity:1} }
+@keyframes fadeIn   { from{opacity:0} to{opacity:1} }
+ 

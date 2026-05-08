@@ -1,0 +1,33 @@
+.banner { display:flex; align-items:center; justify-content:space-between; background:var(--gold-light); border:1px solid var(--border2); border-left:3px solid var(--gold2); padding:13px 24px; gap:12px; flex-wrap:wrap; }
+.bannerText { font-size:13px; color:var(--text2); line-height:1.7; font-weight:300; }
+.bannerText strong { font-weight:500; color:var(--text); }
+.bannerBtns { display:flex; align-items:center; gap:10px; }
+.allowBtn { background:var(--gold); color:#fff; border:none; padding:7px 20px; font-size:10px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:background .15s; }
+.allowBtn:hover { background:var(--gold2); }
+.denyBtn { background:transparent; border:none; color:var(--text3); font-size:11px; text-decoration:underline; }
+ 
+.section { padding:20px 24px 4px; background:var(--bg2); border-bottom:1px solid var(--border); }
+.header  { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.title   { display:flex; align-items:center; gap:8px; font-family:'Cinzel',serif; font-size:11px; font-weight:400; letter-spacing:2.5px; color:var(--text); text-transform:uppercase; }
+.dot     { width:8px; height:8px; border-radius:50%; background:var(--gold2); animation:pulse 2s infinite; }
+.sublabel{ font-size:11px; color:var(--text3); font-family:'Cormorant Garamond',serif; font-style:italic; }
+ 
+.strip { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; padding-bottom:16px; }
+.strip::-webkit-scrollbar { display:none; }
+ 
+.skeleton { flex:0 0 170px; height:180px; background:linear-gradient(90deg,var(--bg3) 25%,var(--bg4) 50%,var(--bg3) 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; border:1px solid var(--border); }
+ 
+.card { flex:0 0 170px; background:var(--bg); border:1px solid var(--border); overflow:hidden; cursor:pointer; transition:border-color .2s,transform .18s,box-shadow .18s; }
+.card:hover { border-color:var(--gold2); transform:translateY(-2px); box-shadow:0 6px 20px var(--shadow2); }
+.card:hover .name { color:var(--gold); }
+ 
+.thumb { height:90px; background-size:cover; background-position:center; position:relative; }
+.thumbOverlay { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,.04) 0%,rgba(0,0,0,.36) 100%); }
+.distBadge { position:absolute; bottom:7px; left:7px; background:var(--gold); color:#fff; font-size:9px; font-weight:500; letter-spacing:.8px; padding:2px 8px; }
+ 
+.body { padding:9px 11px 11px; }
+.name { font-family:'Cormorant Garamond',serif; font-size:14px; font-weight:600; color:var(--text); margin-bottom:2px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:color .2s; }
+.cui  { font-size:10px; color:var(--text3); letter-spacing:.4px; font-weight:300; margin-bottom:7px; }
+.bookBtn { width:100%; padding:5px 0; background:var(--gold); color:#fff; border:none; font-size:9px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; transition:background .15s; }
+.bookBtn:hover { background:var(--gold2); }
+ 
