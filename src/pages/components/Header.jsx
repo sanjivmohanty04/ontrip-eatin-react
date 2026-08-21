@@ -1,10 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import { CITIES } from '../../data/restaurants'
 import styles from './Header.module.css'
  
-export default function Header({ city, onCityChange }) {
+export default function Header() {
   const { user, signOut } = useAuth()
   const navigate  = useNavigate()
   const location  = useLocation()
@@ -51,11 +50,6 @@ export default function Header({ city, onCityChange }) {
  
       {/* Right */}
       <div className={styles.right}>
-        {isExplore && onCityChange && (
-          <select className={styles.citySel} value={city} onChange={e => onCityChange(e.target.value)}>
-            {CITIES.map(c => <option key={c} value={c}>{c === 'All' ? 'All Cities' : c}</option>)}
-          </select>
-        )}
         <div className={styles.userMenu} ref={menuRef}>
           <img className={styles.avatar} src={user?.picture} alt={user?.name} onClick={() => setOpen(o => !o)} />
           {open && (
@@ -73,4 +67,3 @@ export default function Header({ city, onCityChange }) {
     </header>
   )
 }
- 

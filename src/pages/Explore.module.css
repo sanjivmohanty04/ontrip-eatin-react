@@ -33,9 +33,14 @@
   line-height: 1.8; font-weight: 300; letter-spacing: .3px;
 }
  
+.searchRow {
+  display: flex; align-items: stretch; gap: 12px;
+  max-width: 640px; flex-wrap: wrap;
+}
+
 .searchBar {
   display: flex; background: var(--bg);
-  border: 1px solid var(--border2); max-width: 540px;
+  border: 1px solid var(--border2); flex: 1 1 380px; max-width: 460px;
   overflow: hidden; transition: border-color .2s;
 }
 .searchBar:focus-within { border-color: var(--gold2); }
@@ -52,6 +57,20 @@
 }
 .searchBar button:hover { background: var(--gold2); }
 .searchBar button svg { width: 17px; height: 17px; color: #fff; }
+
+.citySelect {
+  background: var(--bg); border: 1px solid var(--border2);
+  padding: 0 32px 0 16px; color: var(--text2); font-size: 13px;
+  font-family: 'Jost', sans-serif; cursor: pointer; outline: none;
+  appearance: none; letter-spacing: .3px; font-weight: 300;
+  flex: 0 0 150px; min-width: 130px;
+  transition: border-color .2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a7d6a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.citySelect:focus,
+.citySelect:hover { border-color: var(--gold2); }
+.citySelect option { background: var(--bg2); color: var(--text); }
  
 /* ── PILLS ── */
 .pills {
@@ -113,5 +132,6 @@
   .main      { padding: 16px 16px 80px; }
   .pills, .tabs { padding-left: 16px; padding-right: 16px; }
   .grid      { grid-template-columns: 1fr; }
+  .searchBar   { flex-basis: 100%; max-width: 100%; }
+  .citySelect  { flex: 1 1 auto; }
 }
- 

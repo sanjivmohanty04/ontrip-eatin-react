@@ -28,15 +28,6 @@
  
 .right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
  
-.citySel {
-  background: transparent; border: 1px solid var(--border2);
-  padding: 6px 28px 6px 12px; color: var(--text2); font-size: 12px;
-  cursor: pointer; outline: none; appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a7d6a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 8px center; letter-spacing: .5px;
-}
-.citySel option { background: var(--bg2); color: var(--text); }
- 
 .userMenu { position: relative; }
 .avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border2); cursor: pointer; object-fit: cover; transition: border-color .2s; }
 .avatar:hover { border-color: var(--gold2); }
@@ -65,4 +56,3 @@
   .tag { display: none; }
   .name { font-size: 12px; letter-spacing: 1px; }
 }
- 

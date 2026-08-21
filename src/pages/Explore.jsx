@@ -29,7 +29,7 @@ export default function Explore() {
  
   return (
     <div className={styles.page}>
-      <Header city={city} onCityChange={setCity} />
+      <Header />
  
       {/* ── HERO ── */}
       <section className={styles.hero}>
@@ -42,19 +42,29 @@ export default function Explore() {
           <p className={styles.heroSub}>
             Reserve a table at the finest restaurants across Thailand — instantly
           </p>
-          <div className={styles.searchBar}>
-            <input
-              type="text"
-              placeholder="Search restaurant, cuisine, city…"
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-            />
-            <button aria-label="Search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                <circle cx="11" cy="11" r="7" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </button>
+          <div className={styles.searchRow}>
+            <div className={styles.searchBar}>
+              <input
+                type="text"
+                placeholder="Search restaurant, cuisine, city…"
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+              />
+              <button aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </button>
+            </div>
+            <select
+              className={styles.citySelect}
+              value={city}
+              onChange={e => setCity(e.target.value)}
+              aria-label="Filter by city"
+            >
+              {CITIES.map(c => <option key={c} value={c}>{c === 'All' ? 'All Cities' : c}</option>)}
+            </select>
           </div>
         </div>
       </section>
@@ -115,4 +125,3 @@ export default function Explore() {
     </div>
   )
 }
- 
