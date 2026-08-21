@@ -2,15 +2,27 @@ import React, { useEffect, useState } from 'react'
 import { ALL_RESTAURANTS, getDistance, formatDist } from '../../data/restaurants'
 import { useGeolocation } from '../../hooks/useGeolocation'
 import styles from './NearYouStrip.module.css'
-import p0 from '../../assets/photos/photo0.jpg'
-import p1 from '../../assets/photos/photo1.jpg'
-import p2 from '../../assets/photos/photo2.jpg'
-import p3 from '../../assets/photos/photo3.jpg'
-import p4 from '../../assets/photos/photo4.jpg'
-import p5 from '../../assets/photos/photo5.jpg'
-import p6 from '../../assets/photos/photo6.jpg'
+import punjabiResto     from '../../assets/photos/punjabi-resto.png'
+import haveli            from '../../assets/photos/haveli.png'
+import jainGangour       from '../../assets/photos/jain-gangour.png'
+import hareKrishna       from '../../assets/photos/hare-krishna.png'
+import punjabPalace      from '../../assets/photos/punjab-palace.png'
+import amritsarDelight   from '../../assets/photos/amritsar-delight.png'
+import goanBistro        from '../../assets/photos/goan-bistro.png'
+import sherAPunjab       from '../../assets/photos/sher-a-punjab.png'
+import amritsarDelight2  from '../../assets/photos/amritsar-delight-2.png'
  
-const PHOTOS   = [p0, p1, p2, p3, p4, p5, p6]
+const PHOTOS = {
+  'punjabi-resto':      punjabiResto,
+  'haveli':             haveli,
+  'jain-gangour':       jainGangour,
+  'hare-krishna':       hareKrishna,
+  'punjab-palace':      punjabPalace,
+  'amritsar-delight':   amritsarDelight,
+  'goan-bistro':        goanBistro,
+  'sher-a-punjab':      sherAPunjab,
+  'amritsar-delight-2': amritsarDelight2,
+}
 const LOC_KEY  = 'oe_loc_dismissed'
  
 export default function NearYouStrip({ onBook }) {
@@ -90,7 +102,7 @@ export default function NearYouStrip({ onBook }) {
       <div className={styles.strip}>
         {nearest.map(r => (
           <div key={r.id} className={styles.card} onClick={() => onBook(r)}>
-            <div className={styles.thumb} style={{ backgroundImage: `url(${PHOTOS[r.photo ?? 0]})` }}>
+            <div className={styles.thumb} style={{ backgroundImage: `url(${PHOTOS[r.photo] || Object.values(PHOTOS)[0]})` }}>
               <div className={styles.thumbOverlay} />
               <div className={styles.distBadge}>{formatDist(r.dist)}</div>
             </div>
@@ -105,4 +117,3 @@ export default function NearYouStrip({ onBook }) {
     </div>
   )
 }
- 
