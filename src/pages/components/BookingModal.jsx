@@ -22,6 +22,8 @@ export default function BookingModal({ restaurant: r, onClose }) {
     guests:   '3',
     occasion: '',
     requests: '',
+    bookingId: '',
+    coupon: '',
   })
   const [stage,   setStage]   = useState('form')  // form | saving | success
   const [bookRef, setBookRef] = useState('')
@@ -68,6 +70,8 @@ export default function BookingModal({ restaurant: r, onClose }) {
       guests:     form.guests,
       occasion:   form.occasion,
       requests:   form.requests,
+      bookingId:  form.bookingId,
+      coupon:     form.coupon,
       timestamp:  new Date().toLocaleString('en-IN'),
     }
  
@@ -166,7 +170,19 @@ export default function BookingModal({ restaurant: r, onClose }) {
                 <label className={styles.label}>Special Requests</label>
                 <input className={styles.input} value={form.requests} onChange={set('requests')} placeholder="Window seat, dietary needs, cake…" />
               </div>
- 
+
+              {/* Booking ID + Referral Coupon */}
+              <div className={styles.row}>
+                <div className={styles.field}>
+                  <label className={styles.label}>Booking ID</label>
+                  <input className={styles.input} value={form.bookingId} onChange={set('bookingId')} placeholder="Enter booking ID" />
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.label}>Referral Coupon</label>
+                  <input className={styles.input} value={form.coupon} onChange={set('coupon')} placeholder="Coupon code (optional)" />
+                </div>
+              </div>
+
               <button
                 className={styles.submitBtn}
                 onClick={handleSubmit}
@@ -190,6 +206,8 @@ export default function BookingModal({ restaurant: r, onClose }) {
                 {form.date} at {form.time} &bull; {form.guests} Guest{parseInt(form.guests) > 1 ? 's' : ''}<br />
                 {form.occasion && <>{form.occasion}<br /></>}
                 {form.requests && <>{form.requests}<br /></>}
+                {form.bookingId && <>Booking ID: {form.bookingId}<br /></>}
+                {form.coupon && <>Coupon: {form.coupon}<br /></>}
                 {r.contact && r.contact}
               </div>
  
@@ -211,4 +229,3 @@ export default function BookingModal({ restaurant: r, onClose }) {
     </div>
   )
 }
- 

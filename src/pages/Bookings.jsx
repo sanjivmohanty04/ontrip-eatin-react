@@ -66,6 +66,8 @@ export default function Bookings() {
               <div className={styles.detail}><div className={styles.detailLabel}>Guests</div><div className={styles.detailVal}>{b.guests}</div></div>
               {b.occasion && <div className={styles.detail}><div className={styles.detailLabel}>Occasion</div><div className={styles.detailVal}>{b.occasion}</div></div>}
               {b.requests && <div className={styles.detail}><div className={styles.detailLabel}>Requests</div><div className={styles.detailVal}>{b.requests}</div></div>}
+              {b.bookingId && <div className={styles.detail}><div className={styles.detailLabel}>Booking ID</div><div className={styles.detailVal}>{b.bookingId}</div></div>}
+              {b.coupon && <div className={styles.detail}><div className={styles.detailLabel}>Referral Coupon</div><div className={styles.detailVal}>{b.coupon}</div></div>}
               <div className={styles.detail}><div className={styles.detailLabel}>Price</div><div className={styles.detailVal}>{b.price}</div></div>
             </div>
             <a className={styles.mapLink} href={getMapLink(b.restaurant)} target="_blank" rel="noreferrer">&#9656; View on Google Maps</a>
