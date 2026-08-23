@@ -6,6 +6,13 @@ import { ALL_RESTAURANTS } from '../data/restaurants'
 import Header from './components/Header'
 import styles from './Bookings.module.css'
 
+const PICKUP_COUPON  = 'LOVEONTRIP'
+const PICKUP_MESSAGE = "Congrats! You have received free 2-way pickup and return pickup from your hotel to this restaurant. Our team will reach you out for further details."
+
+function isPickupCoupon(code) {
+  return (code || '').trim().toUpperCase() === PICKUP_COUPON
+}
+
 function getMapLink(restaurantName) {
   const r = ALL_RESTAURANTS.find(x => x.name === restaurantName)
   return r ? r.map : `https://maps.google.com/?q=${encodeURIComponent(restaurantName)}`
@@ -70,6 +77,12 @@ export default function Bookings() {
               {b.coupon && <div className={styles.detail}><div className={styles.detailLabel}>Referral Coupon</div><div className={styles.detailVal}>{b.coupon}</div></div>}
               <div className={styles.detail}><div className={styles.detailLabel}>Price</div><div className={styles.detailVal}>{b.price}</div></div>
             </div>
+            {isPickupCoupon(b.coupon) && (
+              <div className={styles.perkBanner}>
+                <div className={styles.perkIcon}>&#128663;</div>
+                <div className={styles.perkText}>{PICKUP_MESSAGE}</div>
+              </div>
+            )}
             <a className={styles.mapLink} href={getMapLink(b.restaurant)} target="_blank" rel="noreferrer">&#9656; View on Google Maps</a>
           </div>
         ))}

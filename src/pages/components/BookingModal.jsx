@@ -5,6 +5,12 @@ import styles from './BookingModal.module.css'
  
 const TIMES     = ['12:00 PM','12:30 PM','1:00 PM','1:30 PM','7:00 PM','7:30 PM','8:00 PM','8:30 PM','9:00 PM','9:30 PM']
 const OCCASIONS = ['','Birthday','Anniversary','Business Dinner','Date Night','Family Gathering']
+const PICKUP_COUPON = 'LOVEONTRIP'
+const PICKUP_MESSAGE = "Congrats! You have received free 2-way pickup and return pickup from your hotel to this restaurant. Our team will reach you out for further details."
+
+function isPickupCoupon(code) {
+  return (code || '').trim().toUpperCase() === PICKUP_COUPON
+}
  
 function today() { return new Date().toISOString().split('T')[0] }
 function makeRef() { return 'OEI-' + Math.random().toString(36).substr(2, 6).toUpperCase() }
@@ -210,6 +216,13 @@ export default function BookingModal({ restaurant: r, onClose }) {
                 {form.coupon && <>Coupon: {form.coupon}<br /></>}
                 {r.contact && r.contact}
               </div>
+
+              {isPickupCoupon(form.coupon) && (
+                <div className={styles.perkBanner}>
+                  <div className={styles.perkIcon}>&#128663;</div>
+                  <div className={styles.perkText}>{PICKUP_MESSAGE}</div>
+                </div>
+              )}
  
               <div className={styles.successSaved}>&#10003; Saved to your reservations sheet</div>
  

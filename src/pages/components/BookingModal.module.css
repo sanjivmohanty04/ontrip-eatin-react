@@ -105,7 +105,15 @@
   padding: 14px 18px; text-align: left; margin-bottom: 16px; font-weight: 300;
 }
 .successDetails strong { color: var(--text); font-weight: 500; }
- 
+
+.perkBanner {
+  display: flex; align-items: flex-start; gap: 10px; text-align: left;
+  background: var(--gold-light); border: 1px solid var(--gold3);
+  padding: 14px 16px; margin-bottom: 16px;
+}
+.perkIcon { font-size: 18px; line-height: 1.3; flex-shrink: 0; }
+.perkText { font-size: 12.5px; color: var(--text2); line-height: 1.7; font-weight: 400; }
+
 .successSaved { font-size: 11px; color: var(--green); font-weight: 400; margin-bottom: 10px; letter-spacing: .5px; }
 .successMap   { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--gold2); letter-spacing: .5px; margin-bottom: 18px; }
 .successMap:hover { color: var(--gold); text-decoration: underline; }
@@ -125,4 +133,3 @@
   .row { grid-template-columns: 1fr; }
   .body { padding: 16px; }
 }
- 
